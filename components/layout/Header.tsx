@@ -32,10 +32,15 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Lock page scroll on <html>, not <body>: <html> has `overflow-x: clip`, so body's overflow
+  // isn't propagated to the viewport and `overflow: hidden` on body would turn body into the
+  // scroll container. The sticky header would then pin to the top of the document (off-screen
+  // when scrolled down), and closing the menu would jump back to the top.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    const root = document.documentElement;
+    root.style.overflow = open ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = "";
     };
   }, [open]);
 
@@ -48,12 +53,16 @@ export function Header() {
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-white"
+        className="focus:bg-ink sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:rounded focus:px-3 focus:py-2 focus:text-sm focus:text-white"
       >
         {t("skip")}
       </a>
       <Container className="grid h-16 grid-cols-[1fr_auto] items-center px-4 md:grid-cols-[1fr_auto_1fr] md:px-0">
-        <a href={`/${locale}/`} aria-label={t("home")} className="flex min-h-11 items-center gap-2 justify-self-start">
+        <a
+          href={`/${locale}/`}
+          aria-label={t("home")}
+          className="flex min-h-11 items-center gap-2 justify-self-start"
+        >
           <Image
             src="/images/logo-wordmark.png"
             width={471}
@@ -65,10 +74,10 @@ export function Header() {
         </a>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-7 text-[15px] text-ink-soft">
+          <ul className="text-ink-soft flex items-center gap-7 text-[15px]">
             {NAV_ITEMS.map((id) => (
               <li key={id}>
-                <a href={`#${id}`} className="transition-colors hover:text-ink">
+                <a href={`#${id}`} className="hover:text-ink transition-colors">
                   {t(id)}
                 </a>
               </li>
@@ -80,7 +89,7 @@ export function Header() {
           <LanguageToggle className="hidden sm:inline-flex" />
           <a
             href="#contact"
-            className="hidden min-h-9 items-center rounded-[4px] bg-ink px-3.5 text-[15px] font-medium text-white transition-colors hover:bg-ink-soft sm:inline-flex"
+            className="bg-ink hover:bg-ink-soft hidden min-h-9 items-center rounded-[4px] px-3.5 text-[15px] font-medium text-white transition-colors sm:inline-flex"
           >
             {t("contact")}
           </a>
@@ -105,13 +114,17 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-16 h-[calc(100dvh-4rem)] border-t border-line bg-white md:hidden"
+            className="border-line absolute inset-x-0 top-16 h-[calc(100dvh-4rem)] border-t bg-white md:hidden"
           >
             <div className="flex h-full flex-col px-4 py-6">
               <ul>
                 {NAV_ITEMS.map((id) => (
-                  <li key={id} className="border-b border-line">
-                    <a href={`#${id}`} onClick={() => setOpen(false)} className="flex min-h-14 items-center text-lg">
+                  <li key={id} className="border-line border-b">
+                    <a
+                      href={`#${id}`}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-14 items-center text-lg"
+                    >
                       {t(id)}
                     </a>
                   </li>
@@ -122,7 +135,7 @@ export function Header() {
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center justify-center rounded-[4px] bg-ink text-[15px] font-medium text-white"
+                  className="bg-ink flex min-h-12 items-center justify-center rounded-[4px] text-[15px] font-medium text-white"
                 >
                   {t("contact")}
                 </a>
