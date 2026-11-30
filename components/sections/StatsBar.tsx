@@ -18,14 +18,16 @@ export function StatsBar() {
   ];
 
   return (
-    <section aria-label={t("label")} className="border-b border-line">
+    <section aria-label={t("label")} className="border-line border-b">
       <Container frame>
         <Reveal className="flex flex-col gap-5 px-4 py-8 sm:px-7 lg:flex-row lg:items-center lg:gap-10">
-          <p className="shrink-0 text-[17px] text-ink">{t("label")}</p>
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-8">
+          <p className="text-ink shrink-0 text-[17px]">{t("label")}</p>
+          {/* A table: every stat is a [label | chip] pair on a subgrid, so labels share one column
+              and the chips line up vertically. Long labels may wrap on narrow phones. */}
+          <dl className="grid grid-cols-[repeat(2,auto_auto)] justify-start gap-x-8 gap-y-4 sm:grid-cols-[repeat(3,auto_auto)] lg:grid-cols-[repeat(5,auto_auto)]">
             {stats.map((s) => (
-              <div key={s.label} className="flex items-center gap-2.5">
-                <dt className="text-[13px] text-muted">{s.label}</dt>
+              <div key={s.label} className="col-span-2 grid grid-cols-subgrid items-center gap-x-2.5">
+                <dt className="text-muted text-[13px]">{s.label}</dt>
                 <dd>
                   <NumberChip>
                     <CountUp to={s.value} />
