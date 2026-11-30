@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Tam Nguyen – Senior Developer in Frankfurt",
+    "description": "Tam Nguyen is a Senior Developer in Frankfurt, building e-commerce and enterprise platforms with React, TypeScript, Node.js and Go since 2017."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "experience": "Experience",
+    "projects": "Projects",
+    "stack": "Stack",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "home": "Home"
+  },
+  "common": {
+    "today": "today",
+    "newTab": "(opens in a new tab)"
+  },
+  "hero": {
+    "badge": "Experience",
+    "headline": "From pixel to microservice.",
+    "subtitle": "Senior Developer in Frankfurt. I build e-commerce and enterprise platforms with <b>React</b>, <b>TypeScript</b>, <b>Node.js</b> and <b>Go</b>.",
+    "cta": "Get in touch",
+    "secondary": "View projects",
+    "location": "Frankfurt, Germany"
+  },
+  "window": {
+    "contact": "Contact",
+    "search": "Search …",
+    "tabProfile": "Profile",
+    "tabProjects": "Projects",
+    "tabStack": "Stack",
+    "eyebrow": "Getting started",
+    "intro": "Senior Developer in Frankfurt – from the interface down to the core.",
+    "groupCompanies": "Companies",
+    "groupProjects": "Projects",
+    "itemAbout": "About",
+    "itemCareer": "Career",
+    "itemStack": "Tech stack",
+    "itemProjects": "Projects",
+    "itemEducation": "Education",
+    "cardFrontend": "Frontend",
+    "cardBackend": "Backend",
+    "cardQuality": "Testing & DevOps",
+    "cardProjects": "Projects",
+    "cardProjectsText": "{count} projects across e-commerce, banking and automotive"
+  },
+  "companies": {
+    "statement": "<b>Four</b> companies, <b>five</b> projects, building for the web <b>since 2017</b>.",
+    "cta": "View career"
+  },
+  "stats": {
+    "label": "At a glance",
+    "years": "Years of experience",
+    "companies": "Companies",
+    "projects": "Projects",
+    "technologies": "Technologies",
+    "industries": "Industries"
+  },
+  "experience": {
+    "title": "Four companies since 2017.",
+    "subtitle": "From agency work to enterprise projects in e-commerce, banking and automotive.",
+    "prev": "Previous company",
+    "next": "Next company",
+    "as": "As",
+    "at": "at",
+    "start": "Start",
+    "projects": "{count, plural, one {Project} other {Projects}}",
+    "until": "until {end}"
+  },
+  "education": {
+    "title": "Studied in Darmstadt.",
+    "subtitle": "At home in Frankfurt.",
+    "cta": "Send an email",
+    "bachelor": "Started Bachelor's studies",
+    "master": "Master's degree, {university}",
+    "location": "Location",
+    "since": "building for the web",
+    "certificates": "Certificates"
+  },
+  "projects": {
+    "title": "Selected projects.",
+    "subtitle": "Platforms that are in use every day.",
+    "link": "Talk about {name}",
+    "visit": "See {name} live"
+  },
+  "stack": {
+    "title": "The tools I use every day.",
+    "cta": "Contact"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "Which technologies does Tam use?",
+    "a1": "Frontend: {frontend}. Backend: {backend}. Testing and deployment: {quality}.",
+    "q2": "Where does Tam work today?",
+    "a2": "Since {start} as {title} at {company}, doing full-stack development for BSH's e-commerce.",
+    "q3": "Which industries has Tam worked in?",
+    "a3": "E-commerce (BSH, Festo), banking (Credit Suisse), automotive (Mercedes me) and lottery (Lotto Thüringen).",
+    "q4": "Where did Tam study?",
+    "a4": "Tam started a Bachelor's degree in {studyStart} and earned a Master's degree at {university} (Darmstadt University of Applied Sciences) in {masterYear}.",
+    "q5": "How can I reach Tam?",
+    "a5": "Through the contact form or by email to {email}."
+  },
+  "cta": {
+    "headline": "Let's build something together.",
+    "primary": "Send an email",
+    "secondary": "View projects"
+  },
+  "contact": {
+    "title": "Get in touch.",
+    "subtitle": "A project, a question, or just hello.",
+    "intro": "A new project, a question about past work or a quick hello – messages sent through this form go straight to Tam's inbox.",
+    "emailAlt": "Prefer email?",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "optional": "(optional)",
+    "message": "Message",
+    "submit": "Send message",
+    "submitting": "Sending …",
+    "subject": "New website message from {name}",
+    "fromName": "Tam Nguyen website",
+    "privacy": "Your details are only used to answer your request and are delivered by email via the Web3Forms service.",
+    "successTitle": "Thank you, {name}!",
+    "successText": "Your message has arrived. Tam will get back to you by email.",
+    "again": "Send another message",
+    "errorText": "The message couldn't be sent. Please try again or write directly to <mail>{email}</mail>.",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "nameShort": "That name is too short.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneInvalid": "Please enter a valid phone number.",
+      "messageRequired": "Please enter a message.",
+      "messageShort": "Your message is too short (at least {min} characters)."
+    }
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "form": "Contact form",
+    "language": "Language",
+    "email": "Email",
+    "xing": "Xing",
+    "status": "Frankfurt, Germany",
+    "copyright": "© {year} Tam Nguyen. All rights reserved.",
+    "built": "Built with Next.js."
+  }
+}
