@@ -14,7 +14,7 @@ export interface Profile {
   xing: string;
   location: Localized;
   careerStart: number;
-  /** TODO: replace with the real domain once the site is deployed. */
+  /** Production URL (Vercel). Change it when a custom domain is attached. */
   siteUrl: string;
   portrait: { src: string; width: number; height: number };
   avatar: { src: string; width: number; height: number };
