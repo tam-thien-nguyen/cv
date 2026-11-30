@@ -3,7 +3,7 @@ import type { Profile } from "./types";
 export const profile: Profile = {
   name: "Tam Nguyen",
   role: "Senior Developer",
-  email: "copperinlove@gmail.com",
+  email: "tamnguyen85.work@gmail.com",
   birthYear: 1985,
   university: "FH Darmstadt",
   studyStart: 2010,
