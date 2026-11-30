@@ -84,8 +84,26 @@ export function CarouselTrack({
   return (
     <div
       ref={trackRef}
-      className={cn("no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth", className)}
+      className={cn(
+        "no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth",
+        // gutter that aligns the first slide with the framed content column
+        "scroll-pl-[max(1rem,calc((100vw-1088px)/2+1rem))] pr-[max(1rem,calc((100vw-1088px)/2+1rem))] pl-[max(1rem,calc((100vw-1088px)/2+1rem))]",
+        className,
+      )}
     >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * One slide. Every carousel shares this size, so slides look the same in all sliders: about
+ * 1.2 slides fit a phone screen (the next one peeks in, so the row reads as swipeable), capped
+ * at 342px. A section may widen its slides from `md` up via `className` (e.g. `md:w-*`).
+ */
+export function CarouselSlide({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div data-slide className={cn("w-[min(342px,calc((100vw-2rem)/1.2))] shrink-0 snap-start", className)}>
       {children}
     </div>
   );
