@@ -123,7 +123,6 @@
     "submitting": "Sending …",
     "subject": "New website message from {name}",
     "fromName": "Tam Nguyen website",
-    "privacy": "Your details are only used to answer your request and are delivered by email via the Web3Forms service.",
     "successTitle": "Thank you, {name}!",
     "successText": "Your message has arrived. Tam will get back to you by email.",
     "again": "Send another message",

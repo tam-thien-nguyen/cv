@@ -254,7 +254,6 @@ export function ContactForm() {
                 </>
               )}
             </Button>
-            <p className="text-[13px] leading-relaxed text-muted">{t("privacy")}</p>
           </div>
         </motion.form>
       )}
