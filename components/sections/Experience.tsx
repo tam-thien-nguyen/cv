@@ -51,7 +51,7 @@ export function Experience() {
               const owned = projects.filter((p) => p.companyId === c.id);
               const colors = palette[c.id];
               return (
-                <CarouselSlide key={c.id} className="md:w-[min(1056px,calc(100vw-2rem))]">
+                <CarouselSlide key={c.id} className="md:w-[min(1056px,calc(100vw-2*var(--gutter)-2rem))]">
                   <article
                     className={`relative grid h-full overflow-hidden rounded-md text-white md:grid-cols-[1.03fr_1fr] ${colors.bg}`}
                   >

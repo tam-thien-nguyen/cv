@@ -86,8 +86,8 @@ export function CarouselTrack({
       ref={trackRef}
       className={cn(
         "no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth",
-        // gutter that aligns the first slide with the framed content column
-        "scroll-pl-[max(1rem,calc((100vw-1088px)/2+1rem))] pr-[max(1rem,calc((100vw-1088px)/2+1rem))] pl-[max(1rem,calc((100vw-1088px)/2+1rem))]",
+        // rail (globals.css) that aligns the first slide with the framed content column
+        "scroll-pl-(--rail) pr-(--rail) pl-(--rail)",
         className,
       )}
     >

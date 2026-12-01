@@ -23,6 +23,20 @@
 }
 
 @layer base {
+  /* Page gutter: from tablet width (md) up, the framed column keeps at least this distance from
+     the window edges, so content never touches them on an iPad. `Container` and the carousel
+     rail read it. --rail = carousel padding that lines the first slide up with the frame. */
+  :root {
+    --gutter: 0px;
+    --rail: calc(max(var(--gutter), (100vw - 1088px) / 2) + 1rem);
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --gutter: 2rem;
+    }
+  }
+
   html {
     overflow-x: clip;
     scroll-behavior: smooth;
@@ -61,7 +75,8 @@
 }
 
 @utility fade-window {
-  mask-image: linear-gradient(to bottom, #000 40%, transparent 95%), linear-gradient(to right, transparent 0%, #000 6%);
+  mask-image:
+    linear-gradient(to bottom, #000 40%, transparent 95%), linear-gradient(to right, transparent 0%, #000 6%);
   mask-composite: intersect;
 }
 
@@ -74,6 +89,9 @@
 
 /* Dotted grid used inside illustration tiles */
 @utility dot-grid {
-  background-image: radial-gradient(color-mix(in oklab, var(--color-accent) 22%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-accent) 22%, transparent) 1px,
+    transparent 1px
+  );
   background-size: 10px 10px;
 }

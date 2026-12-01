@@ -4,10 +4,19 @@ import { Reveal } from "./Reveal";
 import { cn } from "@/lib/utils";
 
 /** Content column. `frame` draws the vertical hairlines at both edges (desktop). */
-export function Container({ frame = false, className, ...props }: ComponentProps<"div"> & { frame?: boolean }) {
+export function Container({
+  frame = false,
+  className,
+  ...props
+}: ComponentProps<"div"> & { frame?: boolean }) {
   return (
     <div
-      className={cn("mx-auto w-full max-w-[1088px]", frame && "md:border-x md:border-line", className)}
+      // 1088px column, but never closer than --gutter to the window edges (tablet and up)
+      className={cn(
+        "mx-auto w-full max-w-[min(1088px,calc(100%-2*var(--gutter)))]",
+        frame && "md:border-line md:border-x",
+        className,
+      )}
       {...props}
     />
   );
@@ -51,7 +60,12 @@ export function Button({
   return (
     <button
       type={type}
-      className={cn(buttonBase, buttonVariant[variant], "disabled:cursor-not-allowed disabled:opacity-70", className)}
+      className={cn(
+        buttonBase,
+        buttonVariant[variant],
+        "disabled:cursor-not-allowed disabled:opacity-70",
+        className,
+      )}
       {...props}
     />
   );
@@ -61,13 +75,16 @@ export function TextLink({ className, children, ...props }: ComponentProps<"a">)
   return (
     <a
       className={cn(
-        "group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-accent hover:text-ink",
+        "group text-accent hover:text-ink inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium",
         className,
       )}
       {...props}
     >
       {children}
-      <ChevronRight aria-hidden className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+      <ChevronRight
+        aria-hidden
+        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+      />
     </a>
   );
 }
@@ -77,7 +94,7 @@ export function NumberChip({ children, className }: { children: ReactNode; class
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center rounded-[3px] bg-accent-soft px-2 font-mono text-[13px] tabular-nums text-accent",
+        "bg-accent-soft text-accent inline-flex h-6 items-center rounded-[3px] px-2 font-mono text-[13px] tabular-nums",
         className,
       )}
     >
@@ -106,15 +123,18 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-8 px-4 pb-12 pt-24 sm:px-6 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14 md:pt-40",
+        "flex flex-col gap-8 px-4 pt-24 pb-12 sm:px-6 md:flex-row md:items-end md:justify-between md:px-12 md:pt-40 md:pb-14",
         className,
       )}
     >
       <Reveal className="relative">
-        <span aria-hidden className="absolute -left-12 top-2 hidden h-6 w-0.5 bg-accent md:block" />
-        <h2 id={id} className="max-w-[720px] text-[1.85rem] font-medium leading-[1.12] tracking-[-0.03em] md:text-[2.3rem]">
+        <span aria-hidden className="bg-accent absolute top-2 -left-12 hidden h-6 w-0.5 md:block" />
+        <h2
+          id={id}
+          className="max-w-[720px] text-[1.85rem] leading-[1.12] font-medium tracking-[-0.03em] md:text-[2.3rem]"
+        >
           <span className="text-ink">{title}</span>
-          {subtitle && <span className="block text-second">{subtitle}</span>}
+          {subtitle && <span className="text-second block">{subtitle}</span>}
         </h2>
       </Reveal>
       {actions && (
@@ -132,7 +152,7 @@ export function DotField({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute bg-[radial-gradient(#d4d4d0_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(closest-side,#000,transparent)]",
+        "pointer-events-none absolute bg-[radial-gradient(#d4d4d0_1px,transparent_1px)] [mask-image:radial-gradient(closest-side,#000,transparent)] [background-size:14px_14px]",
         className,
       )}
     />
