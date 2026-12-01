@@ -1,19 +1,21 @@
 import { useTranslations } from "next-intl";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
-import { LineArt } from "@/components/illustrations/LineArt";
 import { profile } from "@/content/profile";
 
 export function CtaBand() {
   const t = useTranslations("cta");
 
   return (
-    <section id="cta" aria-labelledby="cta-title" className="relative overflow-hidden border-y border-line">
-      <LineArt shape="fan" lines={14} className="absolute -bottom-6 right-0 h-[220px] w-[60%] md:w-[38%]" />
-      <Container frame className="relative">
+    <section id="cta" aria-labelledby="cta-title" className="border-line border-y">
+      {/* No line art here: the owner dropped it (2026-12-01). */}
+      <Container frame>
         <div className="flex flex-col gap-8 px-4 py-20 sm:px-6 md:flex-row md:items-center md:justify-between md:px-12 md:py-24">
           <Reveal>
-            <h2 id="cta-title"className="font-serif text-[2.2rem] leading-[1.1] tracking-[-0.02em] text-ink md:text-[2.5rem]">
+            <h2
+              id="cta-title"
+              className="text-ink font-serif text-[2.2rem] leading-[1.1] tracking-[-0.02em] md:text-[2.5rem]"
+            >
               {t("headline")}
             </h2>
           </Reveal>
